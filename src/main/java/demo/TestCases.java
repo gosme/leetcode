@@ -1,14 +1,12 @@
 package demo;
 
 import java.util.concurrent.TimeUnit;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.logging.LogType;
-import org.openqa.selenium.logging.LoggingPreferences;
-import java.util.logging.Level;
-import io.github.bonigarcia.wdm.WebDriverManager;
 
 
 public class TestCases {
@@ -16,14 +14,10 @@ public class TestCases {
     public TestCases()
     {
         System.out.println("Constructor: TestCases");
-
-        WebDriverManager.chromedriver().timeout(30).setup();
         ChromeOptions options = new ChromeOptions();
-        LoggingPreferences logs = new LoggingPreferences();
-
-        // Set log level and type
-        logs.enable(LogType.BROWSER, Level.ALL);
-        logs.enable(LogType.DRIVER, Level.ALL);
+        Map<String, Object> logs = new HashMap<>();
+        logs.put("browser", "ALL");
+        logs.put("driver", "ALL");
         options.setCapability("goog:loggingPrefs", logs);
 
         // Set path for log file
@@ -48,8 +42,8 @@ public class TestCases {
     
     public  void testCase01(){
         System.out.println("Start Test case: testCase01");
-        driver.get("https://www.google.com");
-        System.out.println("end Test case: testCase02");
+        driver.get("https://leetcode.com/");
+        System.out.println("end Test case: testCase01");
     }
 
 
